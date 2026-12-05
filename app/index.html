@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>frith blog</title>
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/frith/css/frith.css" />
+		<link rel="stylesheet" href="/app.css" />
+	</head>
+	<body>
+		<div class="f-page">
+			<header class="f-header">
+				<a class="f-logo" href="#/posts" aria-label="frith blog, all posts"><!--logo--></a>
+				<nav class="f-nav" aria-label="Main">
+					<a href="#/posts" data-nav="posts">Posts</a>
+					<a href="#/site" data-nav="site">Site</a>
+					<a href="#/publish" data-nav="publish">Publish</a>
+				</nav>
+			</header>
+			<main id="view" tabindex="-1"></main>
+		</div>
+		<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+		<script type="module" src="/app.js"></script>
+	</body>
+</html>

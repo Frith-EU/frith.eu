@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Opens the frith blog app: starts its local server if needed, then opens a window.
+#   app/frith-blog                  open the app
+#   app/frith-blog --server-only    only start the server and print its address
+# Port: 4319 (set FRITH_BLOG_PORT to change). Logs: journalctl --user -u frith-blog-app
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+PORT="${FRITH_BLOG_PORT:-4319}"
+URL="http://127.0.0.1:$PORT/"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}/frith-blog"
+UNIT=frith-blog-app
+
+say() { notify-send -a "frith blog" -i frith-blog "frith blog" "$1" 2>/dev/null || echo "$1" >&2; }
+running() { curl -fsS -m 2 -o /dev/null "${URL}api/ping" 2>/dev/null; }
+
+if ! running; then
+	if ss -Hltn "sport = :$PORT" | grep -q .; then
+		say "Port $PORT is used by another program. Start the app with FRITH_BLOG_PORT set to a free port."
+		exit 1
+	fi
+	if [ ! -d "$DIR/node_modules/micromark-extension-gfm" ]; then
+		say "Getting the app ready (first start)…"
+		(cd "$DIR" && npm install --no-audit --no-fund >/dev/null 2>&1)
+	fi
+	systemctl --user reset-failed "$UNIT" >/dev/null 2>&1 || true
+	systemd-run --user --unit="$UNIT" --collect --quiet --working-directory="$DIR" \
+		--setenv=PATH="$PATH" -- node "$DIR/app/server.mjs" --port "$PORT"
+	for _ in $(seq 50); do running && break; sleep 0.2; done
+	running || { say "The app didn't start. Details: journalctl --user -u $UNIT"; exit 1; }
+fi
+
+if [ "${1:-}" = "--server-only" ]; then
+	echo "$URL"
+	exit 0
+fi
+
+# Its own Firefox profile with the browser toolbars hidden, so it looks and behaves like an app.
+PROFILE="$DATA/firefox"
+mkdir -p "$PROFILE/chrome"
+cat > "$PROFILE/user.js" <<'PREFS'
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("browser.tabs.inTitlebar", 0);
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("trailhead.firstrun.didSeeAboutWelcome", true);
+user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("startup.homepage_welcome_url", "");
+user_pref("startup.homepage_welcome_url.additional", "");
+user_pref("browser.uitour.enabled", false);
+user_pref("datareporting.policy.dataSubmissionEnabled", false);
+user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);
+user_pref("browser.tabs.warnOnClose", false);
+user_pref("browser.warnOnQuit", false);
+user_pref("browser.sessionstore.resume_from_crash", false);
+user_pref("sidebar.revamp", false);
+user_pref("sidebar.verticalTabs", false);
+user_pref("browser.translations.automaticallyPopup", false);
+user_pref("signon.rememberSignons", false);
+user_pref("extensions.pocket.enabled", false);
+user_pref("browser.newtabpage.enabled", false);
+user_pref("browser.startup.page", 0);
+PREFS
+cat > "$PROFILE/chrome/userChrome.css" <<'CSS'
+/* frith blog: hide the browser around the app. */
+#TabsToolbar, #nav-bar, #PersonalToolbar, #sidebar-main, #sidebar-box { visibility: collapse !important; }
+CSS
+
+if pgrep -f -- "--profile $PROFILE" >/dev/null; then
+	# Already open: hand the address to that window's Firefox.
+	exec firefox --profile "$PROFILE" --name frith-blog --class frith-blog "$URL"
+fi
+exec firefox --no-remote --new-instance --profile "$PROFILE" --name frith-blog --class frith-blog "$URL"

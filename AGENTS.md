@@ -5,7 +5,8 @@ Geraldo's personal blog. Astro (static output) + Keystatic editor (local storage
 - The Keystatic integration is only loaded for `astro dev` (see `astro.config.mjs`), so `astro build` stays static. Keep it that way: no adapter, no server output.
 - Content lives in `src/content/` (posts in `blog/`, about page in `pages/about.md`, settings in `site.json`). The Keystatic schema in `keystatic.config.ts` and the Astro schema in `src/content.config.ts` must stay in sync.
 - Drafts (`draft: true`) are filtered out of production builds in `src/lib/posts.ts`.
-- Theme tokens are at the top of `src/styles/global.css`, with a dark variant.
+- The theme is the frith brand: follow the `frith-brand` skill. `src/styles/frith/` is a copy of the brand's `css/` and `fonts/web/` (never edit it here; update the brand and copy again). `src/styles/global.css` maps the blog onto it; light/dark come from `light-dark()` in the tokens. Code highlighting uses Shiki's `css-variables` theme mapped to brand tokens.
+- `app/` is a local, frith-themed blog manager (small Node server + vanilla JS page; its only libraries are `yaml`, `micromark` and `micromark-extension-gfm`, in devDependencies). It reads and writes the same files as Keystatic, so any field added to the content schema must be added there too (`postData()` in `app/server.mjs` and the editor form in `app/app.js`). It listens on 127.0.0.1:4319 only; Publish commits only `src/content` and `src/assets/blog`. `app/install.sh` creates the app-menu entry (`~/.local/share/applications/eu.frith.blog.desktop`). Never open its window when testing (Geraldo doesn't want windows flashing): use `app/frith-blog --server-only` and headless screenshots.
 - DNS for frith.eu is at NameSilo. Its MX records point to Proton Mail: never remove them.
 
 ## Development

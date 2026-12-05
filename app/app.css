@@ -1,0 +1,255 @@
+/* frith blog app. Everything else comes from the brand's frith.css. */
+
+.f-header .f-logo {
+	height: 2.875rem;
+	margin-left: -0.375rem;
+}
+main {
+	padding: var(--frith-space-6) 0 var(--frith-space-8);
+}
+main:focus {
+	outline: none;
+}
+[hidden] {
+	display: none !important;
+}
+
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--frith-space-4);
+	margin-bottom: var(--frith-space-5);
+}
+.bar h1 {
+	margin: 0;
+}
+.narrow {
+	max-width: var(--frith-measure);
+}
+.f-post .f-tag {
+	margin-left: var(--frith-space-2);
+	vertical-align: 0.3em;
+}
+.empty {
+	max-width: var(--frith-measure);
+}
+
+/* ── editor ─────────────────────────────────────────────────────────── */
+.editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 17.5rem;
+	gap: var(--frith-space-7);
+	align-items: start;
+}
+@media (max-width: 52rem) {
+	.editor {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--frith-space-6);
+	}
+}
+.title-input {
+	display: block;
+	width: 100%;
+	font: var(--frith-h1);
+	letter-spacing: var(--frith-h1-tracking);
+	color: var(--frith-ink);
+	background: transparent;
+	border: 0;
+	border-bottom: var(--frith-rule-width) solid var(--frith-rule);
+	border-radius: 0;
+	padding: 0 0 var(--frith-space-3);
+	margin: 0 0 var(--frith-space-4);
+}
+.title-input::placeholder,
+.body-input::placeholder {
+	color: var(--frith-muted);
+	opacity: 1;
+}
+.title-input:focus-visible {
+	outline: none;
+	border-bottom: var(--frith-focus-width) solid var(--frith-accent);
+	padding-bottom: calc(var(--frith-space-3) - 1px);
+}
+@media (max-width: 34rem) {
+	.title-input {
+		font: var(--frith-h2);
+	}
+}
+.tabs {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--frith-space-4);
+	margin-bottom: var(--frith-space-3);
+}
+.tabs .f-nav button {
+	font: inherit;
+	color: var(--frith-muted);
+	background: none;
+	border: 0;
+	border-bottom: var(--frith-focus-width) solid transparent;
+	padding: var(--frith-space-1) 0;
+	cursor: pointer;
+}
+.tabs .f-nav button:hover {
+	color: var(--frith-ink);
+}
+.tabs .f-nav button[aria-selected='true'] {
+	color: var(--frith-ink);
+	border-bottom-color: var(--frith-accent);
+}
+.f-btn--small {
+	min-height: 2rem;
+	padding: var(--frith-space-1) var(--frith-space-3);
+}
+.body-input {
+	display: block;
+	width: 100%;
+	min-height: 60vh;
+	resize: vertical;
+	font: var(--frith-code);
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	color: var(--frith-ink);
+	background: var(--frith-surface);
+	border: var(--frith-rule-width) solid var(--frith-rule);
+	border-radius: 0;
+	padding: var(--frith-space-4) var(--frith-space-5);
+	tab-size: 4;
+}
+.body-input:hover {
+	border-color: var(--frith-muted);
+}
+.body-input:focus-visible {
+	outline-offset: 0;
+}
+.preview {
+	min-height: 60vh;
+	padding: var(--frith-space-2) 0 0;
+}
+.preview img {
+	display: block;
+}
+.preview > :last-child {
+	margin-bottom: 0;
+}
+
+.side {
+	position: sticky;
+	top: var(--frith-space-5);
+	display: grid;
+	gap: var(--frith-space-5);
+}
+.side .f-field textarea {
+	resize: vertical;
+	min-height: 5.5rem;
+}
+.slug {
+	display: flex;
+	align-items: stretch;
+}
+.slug span {
+	font: var(--frith-label);
+	color: var(--frith-muted);
+	background: var(--frith-raised);
+	border: var(--frith-rule-width) solid var(--frith-muted);
+	border-right: 0;
+	padding: 0 var(--frith-space-2);
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.f-field .slug input {
+	font: var(--frith-code);
+	min-width: 0;
+}
+.cover img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border: var(--frith-rule-width) solid var(--frith-rule);
+	margin-bottom: var(--frith-space-2);
+}
+.status {
+	min-height: 1rem;
+}
+.side hr {
+	margin: 0;
+}
+.danger {
+	color: var(--frith-error);
+}
+.f-btn--quiet.danger:hover {
+	border-color: var(--frith-error);
+}
+
+/* ── site and publish ───────────────────────────────────────────────── */
+.site-form textarea.mono {
+	font: var(--frith-code);
+	min-height: 18rem;
+	resize: vertical;
+}
+.site-form textarea {
+	resize: vertical;
+}
+.site-form h2 {
+	margin-top: var(--frith-space-7);
+}
+.changes {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 var(--frith-space-6);
+	border-top: var(--frith-rule-width) solid var(--frith-rule);
+}
+.changes li {
+	display: flex;
+	gap: var(--frith-space-3);
+	align-items: baseline;
+	padding: var(--frith-space-3) 0;
+	border-bottom: var(--frith-rule-width) solid var(--frith-rule);
+}
+.changes .f-tag {
+	flex: 0 0 5.5rem;
+	text-align: center;
+}
+.history li {
+	display: grid;
+	grid-template-columns: 7.5rem 1fr;
+	gap: var(--frith-space-5);
+}
+.history time {
+	font: var(--frith-label);
+	letter-spacing: var(--frith-label-tracking);
+	color: var(--frith-muted);
+}
+.result pre {
+	margin: var(--frith-space-3) 0 0;
+	max-height: 20rem;
+	white-space: pre-wrap;
+}
+.result ul {
+	margin: var(--frith-space-2) 0 0;
+	padding-left: var(--frith-space-5);
+}
+
+/* ── toast ──────────────────────────────────────────────────────────── */
+.toast {
+	position: fixed;
+	left: 50%;
+	bottom: var(--frith-space-5);
+	transform: translateX(-50%);
+	max-width: calc(100% - 2 * var(--frith-gutter));
+	background: var(--frith-surface);
+	color: var(--frith-ink);
+	border: var(--frith-rule-width) solid var(--frith-rule);
+	border-left: var(--frith-focus-width) solid var(--frith-accent);
+	padding: var(--frith-space-3) var(--frith-space-4);
+	font: var(--frith-ui);
+	z-index: 10;
+}
+.toast.error {
+	border-left-color: var(--frith-error);
+}
