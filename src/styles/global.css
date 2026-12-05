@@ -1,129 +1,62 @@
 /*
-  frith.eu theme. Change the look here.
-  Colours are tokens: edit --accent to restyle links and highlights.
+  frith.eu theme, built on the frith design system.
+
+  src/styles/frith/ is a copy of the brand's css/ and fonts/web/ from the
+  "frith brand" project (/home/geraldo/.t3/projects/frith-brand). Don't edit it here:
+  change the brand there, rebuild it, and copy the two folders again.
+
+  Light and dark follow the system (the tokens use light-dark()).
+  Everything below only maps the blog onto the brand.
 */
+@import './frith/css/frith.css';
+
 :root {
-	--bg: #fdfcfa;
-	--text: #222;
-	--muted: #6b6b6b;
-	--border: #e6e3de;
-	--code-bg: #f3f1ed;
-	--accent: #2f6f5e;
-	--measure: 42rem;
-	color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #16181a;
-		--text: #e4e2de;
-		--muted: #9a9894;
-		--border: #2c2f32;
-		--code-bg: #202326;
-		--accent: #7cc4ad;
-		color-scheme: dark;
-	}
+	--bg: var(--frith-paper);
+	--text: var(--frith-ink);
+	--muted: var(--frith-muted);
+	--border: var(--frith-rule);
+	--code-bg: var(--frith-raised);
+	--accent: var(--frith-link);
+	--measure: var(--frith-measure);
 }
 
-* {
-	box-sizing: border-box;
+main.f-page {
+	padding-top: var(--frith-space-7);
+	padding-bottom: var(--frith-space-6);
 }
-body {
-	margin: 0;
-	background: var(--bg);
-	color: var(--text);
-	font-family: var(--font-atkinson), system-ui, sans-serif;
-	font-size: 1.125rem;
-	line-height: 1.7;
-	-webkit-font-smoothing: antialiased;
+main > .f-prose > h1:first-child {
+	margin-bottom: var(--frith-space-5);
 }
-.wrap {
-	max-width: var(--measure);
-	margin: 0 auto;
-	padding: 0 1rem;
+.f-prose h2,
+.f-prose h3 {
+	margin-top: var(--frith-space-7);
 }
-main {
-	padding: 2rem 0 4rem;
+.f-prose h3 {
+	margin-top: var(--frith-space-6);
 }
-h1,
-h2,
-h3,
-h4 {
-	line-height: 1.25;
-	margin: 2rem 0 0.75rem;
+.f-prose li + li {
+	margin-top: var(--frith-space-1);
 }
-h1 {
-	font-size: 2rem;
-	margin-top: 0;
+.f-prose img {
+	display: block;
 }
-h2 {
-	font-size: 1.5rem;
+/* Code blocks: calm, two-tone highlighting from the brand tokens, light and dark. */
+:root {
+	--astro-code-foreground: var(--frith-ink);
+	--astro-code-background: var(--frith-raised);
+	--astro-code-token-constant: var(--frith-ink);
+	--astro-code-token-parameter: var(--frith-ink);
+	--astro-code-token-function: var(--frith-ink);
+	--astro-code-token-punctuation: var(--frith-muted);
+	--astro-code-token-keyword: var(--frith-link);
+	--astro-code-token-string: var(--frith-link);
+	--astro-code-token-string-expression: var(--frith-link);
+	--astro-code-token-link: var(--frith-link);
+	--astro-code-token-comment: var(--frith-muted);
 }
-h3 {
-	font-size: 1.25rem;
-}
-p,
-ul,
-ol,
-blockquote,
-pre,
-table {
-	margin: 0 0 1.25rem;
-}
-a {
-	color: var(--accent);
-	text-underline-offset: 0.15em;
-}
-a:hover {
-	text-decoration-thickness: 2px;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 6px;
-}
-hr {
-	border: 0;
-	border-top: 1px solid var(--border);
-	margin: 2rem 0;
-}
-blockquote {
-	border-left: 3px solid var(--accent);
-	padding-left: 1rem;
-	margin-left: 0;
-	color: var(--muted);
-	font-style: italic;
-}
-code {
-	font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
-	font-size: 0.875em;
-	background: var(--code-bg);
-	padding: 0.1em 0.35em;
-	border-radius: 4px;
-}
-pre {
-	padding: 1rem;
-	border-radius: 6px;
-	overflow-x: auto;
-	font-size: 0.9rem;
-	line-height: 1.5;
-}
-pre > code {
-	background: none;
-	padding: 0;
-}
-table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.95em;
-}
-th,
-td {
-	border-bottom: 1px solid var(--border);
-	padding: 0.4rem 0.5rem;
-	text-align: left;
-}
+
 .muted {
-	color: var(--muted);
+	color: var(--frith-muted);
 }
 .sr-only {
 	position: absolute !important;

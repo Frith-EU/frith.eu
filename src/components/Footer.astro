@@ -3,14 +3,8 @@ import { SITE_AUTHOR, SITE_TITLE } from '../consts';
 const year = new Date().getFullYear();
 ---
 
-<footer class="wrap muted">
-	© {year} {SITE_AUTHOR || SITE_TITLE} · <a href="/rss.xml">RSS</a>
-</footer>
-<style>
-	footer {
-		border-top: 1px solid var(--border);
-		padding-top: 1.5rem;
-		padding-bottom: 3rem;
-		font-size: 0.9rem;
-	}
-</style>
+<div class="f-page">
+	<footer class="f-footer">
+		© {year} {SITE_AUTHOR || SITE_TITLE} · <a href="/rss.xml">RSS</a>
+	</footer>
+</div>

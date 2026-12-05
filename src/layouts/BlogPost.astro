@@ -10,12 +10,13 @@ const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.pro
 
 <Page title={title} description={description} image={heroImage}>
 	<article>
-		<h1>{title}</h1>
-		<p class="muted meta">
+		<p class="f-label meta">
 			<FormattedDate date={pubDate} />
 			{updatedDate && <> · updated <FormattedDate date={updatedDate} /></>}
-			{draft && <> · <strong>draft</strong> (not published)</>}
+			{draft && <> · <span class="f-tag">draft, not published</span></>}
 		</p>
+		<h1>{title}</h1>
+		{description && <p class="f-lead f-muted">{description}</p>}
 		{heroImage && <Image class="hero" width={1200} src={heroImage} alt="" />}
 		<slot />
 	</article>
@@ -24,11 +25,9 @@ const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.pro
 </Page>
 <style>
 	.meta {
-		font-size: 0.95rem;
-		margin-top: -0.25rem;
+		margin-bottom: var(--frith-space-3);
 	}
 	.hero {
-		display: block;
-		margin: 0 0 2rem;
+		margin: 0 0 var(--frith-space-6);
 	}
 </style>

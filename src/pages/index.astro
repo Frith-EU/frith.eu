@@ -8,7 +8,7 @@ const posts = (await getPosts()).slice(0, 10);
 ---
 
 <Page title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	{SITE_INTRO.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+	{SITE_INTRO.split(/\n\s*\n/).map((p) => <p class="f-lead">{p}</p>)}
 	<h2>Recent posts</h2>
 	<PostList posts={posts} />
 	{posts.length === 10 && <p><a href="/blog">All posts →</a></p>}
