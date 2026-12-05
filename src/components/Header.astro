@@ -1,0 +1,41 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header class="wrap">
+	<a class="site-title" href="/">{SITE_TITLE}</a>
+	<nav>
+		<HeaderLink href="/blog">Blog</HeaderLink>
+		<HeaderLink href="/about">About</HeaderLink>
+		<a href="/rss.xml">RSS</a>
+	</nav>
+</header>
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-top: 2rem;
+	}
+	.site-title {
+		font-weight: 700;
+		font-size: 1.25rem;
+		color: var(--text);
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		gap: 1.25rem;
+	}
+	nav a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	nav a:hover,
+	nav :global(a.active) {
+		color: var(--text);
+	}
+</style>

@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import { SITE_DESCRIPTION } from '../consts';
+import Page from '../layouts/Page.astro';
+
+// Edit this page in the editor under "About page" (src/content/pages/about.md).
+const about = await getEntry('pages', 'about');
+const { Content } = about ? await render(about) : { Content: null };
+---
+
+<Page title={about?.data.title ?? 'About'} description={SITE_DESCRIPTION}>
+	<h1>{about?.data.title ?? 'About'}</h1>
+	{Content && <Content />}
+</Page>

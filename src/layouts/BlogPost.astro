@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import Page from './Page.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.props;
+---
+
+<Page title={title} description={description} image={heroImage}>
+	<article>
+		<h1>{title}</h1>
+		<p class="muted meta">
+			<FormattedDate date={pubDate} />
+			{updatedDate && <> · updated <FormattedDate date={updatedDate} /></>}
+			{draft && <> · <strong>draft</strong> (not published)</>}
+		</p>
+		{heroImage && <Image class="hero" width={1200} src={heroImage} alt="" />}
+		<slot />
+	</article>
+	<hr />
+	<p><a href="/blog">← All posts</a></p>
+</Page>
+<style>
+	.meta {
+		font-size: 0.95rem;
+		margin-top: -0.25rem;
+	}
+	.hero {
+		display: block;
+		margin: 0 0 2rem;
+	}
+</style>
