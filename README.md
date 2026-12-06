@@ -7,7 +7,7 @@ My blog. Built with [Astro](https://astro.build), edited with [Keystatic](https:
 Open **frith blog** from the app menu. It's a small app on this computer for writing posts, editing the site settings and about page, and publishing. New posts start as drafts.
 
 - **Posts**: write in Markdown, switch to **Preview** to see it styled, **Add image** to put a picture in the text. **Ctrl+S** saves.
-- **Site**: site title, your name, home page intro, the *What's new* log, the about page and the links page.
+- **Site**: site title, your name, home page intro (the welcome box), *Lately*, the *What's new* log, the about page and the links page.
 - **Publish**: checks that the site builds, saves a version (a git commit of `src/content/` and `src/assets/blog/` only) and pushes it to GitHub. Until the blog is on GitHub it only saves the version.
 
 Set it up on a new computer with `app/install.sh` (adds the menu entry; run it again if the folder moves). From a terminal: `app/frith-blog`. The app lives in `app/`, runs on <http://127.0.0.1:4319> and stops by itself about 10 minutes after you close its window (or right away: right-click the menu entry, **Stop the app**). Logs: `journalctl --user -u frith-blog-app`.
@@ -28,6 +28,12 @@ Add a photo the normal way (**Add image** in the app, or the image button in Key
 
 The dithered files are made by themselves (`public/photos/`, not saved in git): when you upload in the app, while `npm run dev` runs, and on every build. By hand: `node tools/photos.mjs`. A cover image is dithered too; link previews keep the original.
 
+### The home page
+
+frith.eu is laid out like a personal homepage: the whole site sits in one framed page, with a menu and your 88×31 button on the left of every page. The home page has boxes: **welcome** (the home page intro, with your profile picture), **latest posts**, **lately** (what you're up to), **what's new** and **neighbours** (the first links from the links page).
+
+- **Lately**: one line each, like `Playing: Forever Kingdom` or `Reading: ...`. Leave it empty to hide the box.
+
 ### What's new and links
 
 - **What's new** on the home page lists new and updated posts by itself. Add other changes in **Site → What's new**, one per line: `2026-12-06 Added a links page.` Links like `[links page](/links/)` work.
@@ -44,9 +50,9 @@ The site uses the frith brand (the Hypertext palette: oat paper, near-black ink,
 
 - Brand colours, fonts and components: `src/styles/frith/`, a copy of `css/` and `fonts/web/` from the frith brand project (`/home/geraldo/.t3/projects/frith-brand`). Don't edit it here: change the brand there, run its `build.py`, and copy both folders again.
 - Blog-specific tweaks: `src/styles/global.css`.
-- Logo: `src/components/Logo.astro` (the brand's "frith blog" lockup). Favicons and the link preview card (`public/og.png`) also come from the brand.
+- Logo: `src/components/Logo.astro` (the brand's frith wordmark). Profile picture on the home page: `public/frith-pfp-*-400.png` from the brand's `profile/`. Favicons and the link preview card (`public/og.png`) also come from the brand.
 - Header and footer: `src/components/Header.astro`, `src/components/Footer.astro`. The connect line ("connected to frith.eu · 174 KB in 0.1 s"): `src/components/Connect.astro` with `public/js/frith-connect.js` (a copy of the brand's `js/frith-connect.js`; its lights only show real loading).
-- Page frame (hello comment, connect line, *last changed*): `src/layouts/Page.astro`. Post page: `src/layouts/BlogPost.astro`. Home page: `src/pages/index.astro`.
+- Page frame (hello comment, connect line, header, menu, *last changed*, footer): `src/layouts/Page.astro`; the menu and the 88×31 box: `src/components/Menu.astro`; the frame and the grooved boxes: top of `src/styles/global.css`. Post page: `src/layouts/BlogPost.astro`. Home page: `src/pages/index.astro`.
 - The 88×31 buttons in `public/` (`frith-88x31-*`) come from the brand's `social/`.
 
 ## Files
@@ -55,7 +61,7 @@ The site uses the frith brand (the Hypertext palette: oat paper, near-black ink,
 | --- | --- |
 | `src/content/blog/` | Posts (Markdown) |
 | `src/content/pages/about.md` | About page |
-| `src/content/site.json` | Site title, description, your name, home intro, What's new |
+| `src/content/site.json` | Site title, description, your name, home intro, Lately, What's new |
 | `src/content/pages/links.md` | Links page |
 | `src/assets/blog/` | Images used in posts |
 | `app/` | The frith blog app (server, page, launcher, installer) |

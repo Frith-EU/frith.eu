@@ -65,6 +65,11 @@ export default config({
 					description: 'A few lines shown above your posts on the home page.',
 					multiline: true,
 				}),
+				lately: fields.text({
+					label: 'Lately',
+					description: 'The "lately" box on the home page. One line each, like "Playing: Forever Kingdom" or "Reading: ...". Leave empty to hide it.',
+					multiline: true,
+				}),
 				news: fields.text({
 					label: "What's new",
 					description:

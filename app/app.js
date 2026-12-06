@@ -394,6 +394,11 @@ async function site() {
 				<span class="f-hint">A few lines above your posts on the home page.</span>
 			</div>
 			<div class="f-field">
+				<label for="s-lately">Lately</label>
+				<textarea id="s-lately" name="lately" rows="3">${esc(site.lately ?? '')}</textarea>
+				<span class="f-hint">A small box on the home page. One line each, like <code>Playing: Forever Kingdom</code>. Leave empty to hide it.</span>
+			</div>
+			<div class="f-field">
 				<label for="s-news">What's new</label>
 				<textarea id="s-news" name="news" class="mono" rows="5">${esc(site.news ?? '')}</textarea>
 				<span class="f-hint">The log on the home page. One change per line: the date, then what changed, like <code>2026-12-06 Added a links page.</code> New and updated posts are added by themselves.</span>
@@ -433,7 +438,7 @@ async function site() {
 			await api('/api/site', {
 				method: 'PUT',
 				json: {
-					site: { title: f.title.value, description: f.description.value, author: f.author.value, intro: f.intro.value, news: f.news.value },
+					site: { title: f.title.value, description: f.description.value, author: f.author.value, intro: f.intro.value, lately: f.lately.value, news: f.news.value },
 					about: { title: f.aboutTitle.value, body: f.aboutBody.value },
 					links: { title: f.linksTitle.value, body: f.linksBody.value },
 				},

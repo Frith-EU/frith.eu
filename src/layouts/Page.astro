@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Connect from '../components/Connect.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Menu from '../components/Menu.astro';
 import Stamp from '../components/Stamp.astro';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 	image?: ImageMetadata | null;
 	/** The date for "last changed" at the end of the page. */
 	changed?: Date | null;
-	/** Use the full page width instead of the reading column (the home page). */
+	/** Use the full main column instead of the reading column (the home page). */
 	wide?: boolean;
 }
 const { title, description, image, changed, wide = false } = Astro.props;
@@ -28,22 +29,19 @@ const { title, description, image, changed, wide = false } = Astro.props;
 		<BaseHead title={title} description={description} image={image} />
 	</head>
 	<body>
-		<Connect />
-		<Header />
-		<main class="f-page">
-			{
-				wide ? (
-					<slot />
-				) : (
-					<div class="f-prose">
+		<div class="site">
+			<Connect />
+			<div class="site-inner">
+				<Header />
+				<div class="site-body">
+					<aside class="site-side"><Menu /></aside>
+					<main class={wide ? 'site-main' : 'site-main f-prose'}>
 						<slot />
-					</div>
-				)
-			}
-			<div class={wide ? undefined : 'f-prose'}>
-				<Stamp date={changed} />
+						<Stamp date={changed} />
+					</main>
+				</div>
+				<Footer />
 			</div>
-		</main>
-		<Footer />
+		</div>
 	</body>
 </html>

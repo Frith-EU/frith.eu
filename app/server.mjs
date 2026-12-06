@@ -246,6 +246,12 @@ async function saveSite(input) {
 		description: String(s.description ?? '').trim(),
 		author: String(s.author ?? '').trim(),
 		intro: String(s.intro ?? '').trim(),
+		// "Lately": lines like "Playing: Forever Kingdom"
+		lately: String(s.lately ?? '')
+			.split('\n')
+			.map((line) => line.trim())
+			.filter(Boolean)
+			.join('\n'),
 		// "What's new": one line per change, "2026-12-06 what changed"
 		news: String(s.news ?? '')
 			.split('\n')

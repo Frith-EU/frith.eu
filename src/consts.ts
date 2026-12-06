@@ -7,3 +7,4 @@ export const SITE_DESCRIPTION = site.description ?? '';
 export const SITE_AUTHOR = site.author ?? '';
 export const SITE_INTRO = site.intro ?? '';
 export const SITE_NEWS: string = (site as { news?: string }).news ?? '';
+export const SITE_LATELY: string = (site as { lately?: string }).lately ?? '';

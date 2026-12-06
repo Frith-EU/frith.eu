@@ -20,12 +20,102 @@
 	--measure: var(--frith-measure);
 }
 
-main.f-page {
-	padding-top: var(--frith-space-7);
-	padding-bottom: var(--frith-space-6);
+/* ── the site: one framed page, like a personal homepage ─────────────────
+   The whole site sits in a raised paper frame on the tile colour. Inside: the connect line,
+   the header (wordmark), a left column with the menu and the 88x31, the page, the footer. */
+body {
+	background: var(--frith-tile);
 }
-main > .f-prose > h1:first-child {
+.site {
+	--pad: var(--frith-space-5);
+	max-width: calc(var(--frith-wide) + 2 * var(--frith-space-5));
+	margin: var(--frith-space-6) auto var(--frith-space-7);
+	background: var(--frith-paper);
+	border: 1px solid;
+	border-color: var(--frith-bevel-hi) var(--frith-bevel-lo) var(--frith-bevel-lo) var(--frith-bevel-hi); /* raised */
+}
+.site .f-connect > .f-page {
+	max-width: none;
+	padding: 0 var(--pad);
+}
+.site-inner {
+	padding: 0 var(--pad);
+}
+.site-body {
+	display: grid;
+	grid-template-columns: 11rem minmax(0, 1fr);
+	gap: var(--frith-space-6);
+	padding-top: var(--frith-space-6);
+}
+.site-side {
+	display: grid;
+	gap: var(--frith-space-5);
+	align-content: start;
+}
+.site-main {
+	min-width: 0;
+}
+.site-main.f-prose > h1:first-child {
 	margin-bottom: var(--frith-space-5);
+}
+.site-footer {
+	margin-top: var(--frith-space-7);
+	padding-bottom: var(--frith-space-5);
+}
+.f-stamp {
+	margin-top: var(--frith-space-6);
+}
+@media (max-width: 52rem) {
+	.site-body {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--frith-space-5);
+		padding-top: var(--frith-space-4);
+	}
+	/* the menu first, then the page, then the 88x31 */
+	.site-side {
+		display: contents;
+	}
+	.site-side .linkme {
+		order: 2;
+	}
+	.site-main {
+		order: 1;
+	}
+}
+@media (max-width: 34rem) {
+	.site {
+		--pad: var(--frith-gutter);
+		margin: 0;
+		border-width: 0 0 1px;
+	}
+}
+
+/* ── boxes ────────────────────────────────────────────────────────────────
+   A grooved box with its title set into the top line, like the group boxes of old interfaces.
+   The groove is the brand's: a shaded line with a lit one beside it, 1px each. */
+.box {
+	position: relative;
+	border: 1px solid var(--frith-bevel-lo);
+	box-shadow:
+		inset 1px 1px 0 var(--frith-bevel-hi),
+		1px 1px 0 var(--frith-bevel-hi);
+	padding: var(--frith-space-5) var(--frith-space-4) var(--frith-space-4);
+	margin: 0;
+}
+.box > :last-child {
+	margin-bottom: 0;
+}
+.box-title {
+	position: absolute;
+	top: 0;
+	left: var(--frith-space-3);
+	transform: translateY(-50%);
+	margin: 0;
+	padding: 0 var(--frith-space-2);
+	background: var(--frith-paper);
+	font: var(--frith-label);
+	letter-spacing: var(--frith-label-tracking);
+	color: var(--frith-muted);
 }
 .f-prose h2,
 .f-prose h3 {
