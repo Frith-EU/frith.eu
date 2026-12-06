@@ -371,7 +371,7 @@ async function editor(slug) {
 async function site() {
 	setNav('site');
 	document.title = 'Site · frith blog';
-	const { site, about } = await api('/api/site');
+	const { site, about, links } = await api('/api/site');
 	view.innerHTML = `
 		<form class="site-form narrow f-stack" novalidate>
 			<h1>Site</h1>
@@ -393,6 +393,11 @@ async function site() {
 				<textarea id="s-intro" name="intro" rows="3">${esc(site.intro)}</textarea>
 				<span class="f-hint">A few lines above your posts on the home page.</span>
 			</div>
+			<div class="f-field">
+				<label for="s-news">What's new</label>
+				<textarea id="s-news" name="news" class="mono" rows="5">${esc(site.news ?? '')}</textarea>
+				<span class="f-hint">The log on the home page. One change per line: the date, then what changed, like <code>2026-12-06 Added a links page.</code> New and updated posts are added by themselves.</span>
+			</div>
 			<h2>About page</h2>
 			<div class="f-field">
 				<label for="a-title">Title</label>
@@ -402,6 +407,16 @@ async function site() {
 				<label for="a-body">Text</label>
 				<textarea id="a-body" name="aboutBody" class="mono">${esc(about.body)}</textarea>
 				<span class="f-hint">Markdown, like a post.</span>
+			</div>
+			<h2>Links page</h2>
+			<div class="f-field">
+				<label for="l-title">Title</label>
+				<input id="l-title" name="linksTitle" value="${esc(links.title)}" />
+			</div>
+			<div class="f-field">
+				<label for="l-body">Text</label>
+				<textarea id="l-body" name="linksBody" class="mono">${esc(links.body)}</textarea>
+				<span class="f-hint">One link per line: <code>- [Name](https://...) — what it is</code>. Your 88×31 button is added below it by itself.</span>
 			</div>
 			<div class="f-row">
 				<button type="submit" class="f-btn f-btn--accent">Save</button>
@@ -418,8 +433,9 @@ async function site() {
 			await api('/api/site', {
 				method: 'PUT',
 				json: {
-					site: { title: f.title.value, description: f.description.value, author: f.author.value, intro: f.intro.value },
+					site: { title: f.title.value, description: f.description.value, author: f.author.value, intro: f.intro.value, news: f.news.value },
 					about: { title: f.aboutTitle.value, body: f.aboutBody.value },
+					links: { title: f.linksTitle.value, body: f.linksBody.value },
 				},
 			});
 			dirty = false;

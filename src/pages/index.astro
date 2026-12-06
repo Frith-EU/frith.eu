@@ -1,15 +1,165 @@
 ---
+import FormattedDate from '../components/FormattedDate.astro';
 import PostList from '../components/PostList.astro';
 import { SITE_DESCRIPTION, SITE_INTRO, SITE_TITLE } from '../consts';
 import Page from '../layouts/Page.astro';
+import { gitDate, isoDay, latest } from '../lib/changed';
+import { getNews } from '../lib/news';
 import { getPosts } from '../lib/posts';
 
-const posts = (await getPosts()).slice(0, 10);
+const posts = await getPosts();
+const [newest, ...earlier] = posts;
+const shown = earlier.slice(0, 8);
+const news = getNews(posts);
+const changed = latest(gitDate('src/content/site.json'), ...news.map((n) => n.date));
 ---
 
-<Page title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	{SITE_INTRO.split(/\n\s*\n/).map((p) => <p class="f-lead">{p}</p>)}
-	<h2>Recent posts</h2>
-	<PostList posts={posts} />
-	{posts.length === 10 && <p><a href="/blog">All posts →</a></p>}
+<Page title={SITE_TITLE} description={SITE_DESCRIPTION} changed={changed} wide>
+	<div class="home">
+		<div class="home-main">
+			<h1 class="sr-only">{SITE_TITLE}</h1>
+			<div class="intro">
+				{SITE_INTRO.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+			</div>
+
+			{
+				newest && (
+					<article class="f-card f-card--tile newest">
+						<p class="f-label">
+							newest · <FormattedDate date={newest.data.pubDate} />
+							{newest.data.draft && <> · draft</>}
+						</p>
+						<h2>
+							<a href={`/blog/${newest.id}/`}>{newest.data.title}</a>
+						</h2>
+						{newest.data.description && <p>{newest.data.description}</p>}
+						<p>
+							<a class="f-btn" href={`/blog/${newest.id}/`}>
+								Read it
+							</a>
+						</p>
+					</article>
+				)
+			}
+
+			{
+				shown.length > 0 && (
+					<section aria-labelledby="earlier">
+						<h2 id="earlier" class="f-h3">Earlier</h2>
+						<PostList posts={shown} />
+						<p class="more">
+							<a href="/blog/">All {posts.length} posts</a>
+						</p>
+					</section>
+				)
+			}
+			{posts.length === 0 && <p class="f-muted">No posts yet.</p>}
+		</div>
+
+		{
+			news.length > 0 && (
+				<aside class="home-aside" aria-labelledby="news">
+					<h2 id="news" class="f-h3">What's new</h2>
+					<dl class="f-log">
+						{news.map((item) => (
+							<>
+								<dt>
+									<time datetime={isoDay(item.date)}>{isoDay(item.date)}</time>
+								</dt>
+								<dd set:html={item.html} />
+							</>
+						))}
+					</dl>
+				</aside>
+			)
+		}
+	</div>
 </Page>
+
+<style>
+	.home {
+		display: grid;
+		gap: var(--frith-space-7);
+	}
+	.home-main,
+	.home-aside {
+		min-width: 0;
+	}
+	.intro {
+		max-width: var(--frith-measure);
+		margin-bottom: var(--frith-space-6);
+	}
+	.intro p {
+		font: var(--frith-h2);
+		margin: 0 0 var(--frith-space-3);
+		text-wrap: pretty;
+	}
+	.intro p + p {
+		font: var(--frith-lead);
+		color: var(--frith-muted);
+	}
+	.newest {
+		margin-bottom: var(--frith-space-7);
+		padding: var(--frith-space-5) var(--frith-space-6) var(--frith-space-6);
+	}
+	.newest .f-label {
+		margin-bottom: var(--frith-space-3);
+	}
+	.newest h2 {
+		margin-bottom: var(--frith-space-3);
+	}
+	.newest h2 a {
+		color: var(--frith-ink);
+		text-decoration: none;
+	}
+	.newest h2 a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.12em;
+	}
+	.newest > p:not(.f-label) {
+		max-width: 36rem;
+	}
+	.newest > p:last-child {
+		margin: var(--frith-space-5) 0 0;
+	}
+	section > h2 {
+		margin-bottom: var(--frith-space-1);
+	}
+	.more {
+		margin-top: var(--frith-space-4);
+	}
+
+	/* What's new: dates over the lines, in a column set off by a groove. */
+	.home-aside {
+		padding-top: var(--frith-space-6);
+		border-top: 1px solid var(--frith-bevel-lo);
+		box-shadow: inset 0 1px 0 var(--frith-bevel-hi); /* the groove's lit line */
+	}
+	.home-aside .f-log {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+	.home-aside .f-log dt {
+		padding-top: 0;
+	}
+	.home-aside .f-log dd {
+		margin-bottom: var(--frith-space-4);
+		font: var(--frith-small);
+	}
+
+	@media (min-width: 60rem) {
+		.home {
+			grid-template-columns: minmax(0, var(--frith-measure)) minmax(0, 1fr);
+			gap: var(--frith-space-8);
+		}
+		.home-aside {
+			align-self: start;
+			padding: var(--frith-space-1) 0 0 var(--frith-space-6);
+			border-top: 0;
+			border-left: 1px solid var(--frith-bevel-lo);
+			box-shadow: inset 1px 0 0 var(--frith-bevel-hi);
+			margin-top: var(--frith-space-2);
+		}
+	}
+</style>

@@ -2,12 +2,34 @@
 import PostList from '../../components/PostList.astro';
 import { SITE_DESCRIPTION } from '../../consts';
 import Page from '../../layouts/Page.astro';
+import { latest } from '../../lib/changed';
 import { getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.pubDate.getUTCFullYear()))];
+const changed = latest(...posts.flatMap((p) => [p.data.pubDate, p.data.updatedDate]));
 ---
 
-<Page title="Blog" description={SITE_DESCRIPTION}>
+<Page title="Blog" description={SITE_DESCRIPTION} changed={changed}>
 	<h1>Blog</h1>
-	<PostList posts={posts} />
+	<p class="f-muted">Everything I've written, newest first. Also as an <a href="/rss.xml">RSS feed</a>.</p>
+	{posts.length === 0 && <p class="f-muted">No posts yet.</p>}
+	{
+		years.map((year) => (
+			<section aria-labelledby={`y${year}`}>
+				<h2 id={`y${year}`} class="f-h3">
+					{year}
+				</h2>
+				<PostList posts={posts.filter((p) => p.data.pubDate.getUTCFullYear() === year)} />
+			</section>
+		))
+	}
 </Page>
+<style>
+	section {
+		margin-top: var(--frith-space-6);
+	}
+	section h2 {
+		margin: 0;
+	}
+</style>

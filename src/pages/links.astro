@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { gitDate } from '../lib/changed';
+
+// Edit the list in the frith blog app or the editor under "Links page" (src/content/pages/links.md).
+// The "link to me" part below is the same on every visit, so it lives here.
+const links = await getEntry('pages', 'links');
+const { Content } = links ? await render(links) : { Content: null };
+const code = `<a href="https://frith.eu"><img src="https://frith.eu/frith-88x31-light.gif" width="88" height="31" alt="frith.eu"></a>`;
+---
+
+<Page title={links?.data.title ?? 'Links'} description="Other places worth a visit, and a button to link to frith.eu." changed={gitDate('src/content/pages/links.md', 'src/pages/links.astro')}>
+	<h1>{links?.data.title ?? 'Links'}</h1>
+	<div class="links">{Content && <Content />}</div>
+
+	<h2 id="link-to-me">Link to me</h2>
+	<p>If you'd like to link here, this is frith's 88×31 button, in light and dark. Save one to your own site, or copy the code.</p>
+	<ul class="f-buttons">
+		<li><img src="/frith-88x31-light.png" srcset="/frith-88x31-light@2x.png 2x" width="88" height="31" alt="frith.eu button, light" /></li>
+		<li><img src="/frith-88x31-dark.png" srcset="/frith-88x31-dark@2x.png 2x" width="88" height="31" alt="frith.eu button, dark" /></li>
+	</ul>
+	<pre><code>{code}</code></pre>
+</Page>
+<style>
+	/* the list from links.md, styled as the brand's f-links: square accent bullets, the link, then a muted note */
+	.links :global(ul) {
+		list-style: square;
+		padding-left: 1.25em;
+	}
+	.links :global(li) {
+		margin-bottom: var(--frith-space-2);
+		padding-left: var(--frith-space-1);
+		color: var(--frith-muted);
+	}
+	.links :global(li::marker) {
+		color: var(--frith-accent);
+	}
+	.links :global(li > p) {
+		margin: 0;
+	}
+	pre {
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+</style>

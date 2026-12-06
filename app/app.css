@@ -113,14 +113,16 @@ main:focus {
 	font-size: 0.9375rem;
 	line-height: 1.7;
 	color: var(--frith-ink);
-	background: var(--frith-surface);
-	border: var(--frith-rule-width) solid var(--frith-rule);
+	background: var(--frith-paper);
+	border: 1px solid;
+	border-color: var(--frith-bevel-lo) var(--frith-bevel-hi) var(--frith-bevel-hi) var(--frith-bevel-lo); /* sunken */
 	border-radius: 0;
 	padding: var(--frith-space-4) var(--frith-space-5);
 	tab-size: 4;
 }
 .body-input:hover {
-	border-color: var(--frith-muted);
+	border-top-color: var(--frith-muted);
+	border-left-color: var(--frith-muted);
 }
 .body-input:focus-visible {
 	outline-offset: 0;
@@ -130,6 +132,9 @@ main:focus {
 	padding: var(--frith-space-2) 0 0;
 }
 .preview img {
+	display: block;
+}
+.preview .f-photo picture {
 	display: block;
 }
 .preview > :last-child {
@@ -154,7 +159,8 @@ main:focus {
 	font: var(--frith-label);
 	color: var(--frith-muted);
 	background: var(--frith-raised);
-	border: var(--frith-rule-width) solid var(--frith-muted);
+	border: 1px solid;
+	border-color: var(--frith-bevel-lo) transparent var(--frith-bevel-hi) var(--frith-bevel-lo);
 	border-right: 0;
 	padding: 0 var(--frith-space-2);
 	display: flex;
@@ -170,7 +176,8 @@ main:focus {
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
-	border: var(--frith-rule-width) solid var(--frith-rule);
+	border: 1px solid;
+	border-color: var(--frith-bevel-lo) var(--frith-bevel-hi) var(--frith-bevel-hi) var(--frith-bevel-lo); /* sunken */
 	margin-bottom: var(--frith-space-2);
 }
 .status {
@@ -191,6 +198,9 @@ main:focus {
 	font: var(--frith-code);
 	min-height: 18rem;
 	resize: vertical;
+}
+.site-form textarea.mono[rows] {
+	min-height: 0;
 }
 .site-form textarea {
 	resize: vertical;
@@ -244,7 +254,8 @@ main:focus {
 	max-width: calc(100% - 2 * var(--frith-gutter));
 	background: var(--frith-surface);
 	color: var(--frith-ink);
-	border: var(--frith-rule-width) solid var(--frith-rule);
+	border: 1px solid;
+	border-color: var(--frith-bevel-hi) var(--frith-bevel-lo) var(--frith-bevel-lo) var(--frith-bevel-hi); /* raised */
 	border-left: var(--frith-focus-width) solid var(--frith-accent);
 	padding: var(--frith-space-3) var(--frith-space-4);
 	font: var(--frith-ui);

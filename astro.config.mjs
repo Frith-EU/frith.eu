@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import keystatic from '@keystatic/astro';
 import { defineConfig } from 'astro/config';
+import frithPhotos from './tools/astro-photos.mjs';
 
 // The Keystatic editor only runs on your own computer (npm run dev).
 // The published site stays fully static, so it can be hosted for free.
@@ -13,7 +14,8 @@ const isDev = process.argv.includes('dev');
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://frith.eu',
-	integrations: [mdx(), sitemap(), ...(isDev ? [react(), keystatic()] : [])],
+	integrations: [mdx(), sitemap(), frithPhotos(), ...(isDev ? [react(), keystatic()] : [])],
+	// Photos in posts are dithered to the frith palette at build time (tools/photos.mjs).
 	// Code colours come from the frith tokens (see the bottom of src/styles/global.css).
 	markdown: { shikiConfig: { theme: 'css-variables' } },
 });

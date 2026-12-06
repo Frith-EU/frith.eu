@@ -40,6 +40,13 @@ main > .f-prose > h1:first-child {
 .f-prose img {
 	display: block;
 }
+/* dithered photos (tools/photos.mjs): the <picture> fills the brand's sunken f-photo frame */
+.f-photo picture {
+	display: block;
+}
+.f-prose .f-photo {
+	margin: var(--frith-space-6) 0;
+}
 /* Code blocks: calm, two-tone highlighting from the brand tokens, light and dark. */
 :root {
 	--astro-code-foreground: var(--frith-ink);

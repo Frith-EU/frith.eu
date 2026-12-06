@@ -1,7 +1,8 @@
 // frith blog: a small local app to write and publish posts.
 // Start it with app/frith-blog (or the "frith blog" entry in the app menu).
 // It edits the same files as the Keystatic editor: src/content/blog/*.md, src/content/site.json,
-// src/content/pages/about.md and images in src/assets/blog/<slug>/.
+// src/content/pages/about.md, src/content/pages/links.md and images in src/assets/blog/<slug>/.
+// Photos are dithered as they're uploaded (tools/photos.mjs), and the preview shows them that way.
 // It listens on 127.0.0.1 only and stops by itself when no window has used it for a while.
 
 import { execFile } from 'node:child_process';
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { micromark } from 'micromark';
 import { gfm, gfmHtml } from 'micromark-extension-gfm';
 import YAML from 'yaml';
+import { ditherPhoto, OUTPUT as PHOTOS, PHOTO, photoHtml } from '../tools/photos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'app');
@@ -20,6 +22,7 @@ const POSTS = path.join(ROOT, 'src/content/blog');
 const ASSETS = path.join(ROOT, 'src/assets/blog');
 const SITE = path.join(ROOT, 'src/content/site.json');
 const ABOUT = path.join(ROOT, 'src/content/pages/about.md');
+const LINKS = path.join(ROOT, 'src/content/pages/links.md');
 const FRITH = path.join(ROOT, 'src/styles/frith');
 const CONTENT_PATHS = ['src/content', 'src/assets/blog'];
 const IMAGE_PREFIX = '../../assets/blog/';
@@ -200,23 +203,38 @@ async function saveImage(slug, name, buffer) {
 	let file = base + ext;
 	for (let i = 2; existsSync(path.join(dir, file)); i++) file = `${base}-${i}${ext}`;
 	await fs.writeFile(path.join(dir, file), buffer);
+	// make the dithered light and dark versions now, so the preview can show them
+	if (PHOTO.test(file)) await ditherPhoto(path.join(dir, file)).catch((err) => console.error(`couldn't dither ${file}: ${err.message}`));
 	return { path: `${IMAGE_PREFIX}${slug}/${file}`, name: file };
 }
 
+const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
 function render(markdown) {
-	const html = micromark(markdown, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
-	// Show uploaded images: the site's relative paths point at /assets/blog/ here.
+	let html = micromark(markdown, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
+	// A photo on its own line shows dithered in its frame, as on the site (tools/photos.mjs).
+	html = html.replace(/<p><img src="([^"]+)" alt="([^"]*)"(?: title="([^"]*)")? \/><\/p>/g, (all, src, alt, title) => {
+		return (src.startsWith(IMAGE_PREFIX) && photoHtml(unescape(src), unescape(alt), unescape(title ?? ''))) || all;
+	});
+	// Other uploaded images: the site's relative paths point at /assets/blog/ here.
 	return html.split(`="${IMAGE_PREFIX}`).join('="/assets/blog/');
+}
+
+async function readPage(file, fallbackTitle) {
+	if (!existsSync(file)) return { title: fallbackTitle, body: '' };
+	const { data, body } = parseMarkdown(await fs.readFile(file, 'utf8'));
+	return { title: data.title ?? fallbackTitle, body };
+}
+
+async function writePage(file, input, fallbackTitle) {
+	const page = input ?? {};
+	await fs.mkdir(path.dirname(file), { recursive: true });
+	await fs.writeFile(file, writeMarkdown({ title: String(page.title ?? fallbackTitle).trim() || fallbackTitle }, String(page.body ?? '')));
 }
 
 async function readSite() {
 	const site = JSON.parse(await fs.readFile(SITE, 'utf8'));
-	let about = { title: 'About', body: '' };
-	if (existsSync(ABOUT)) {
-		const { data, body } = parseMarkdown(await fs.readFile(ABOUT, 'utf8'));
-		about = { title: data.title ?? 'About', body };
-	}
-	return { site, about };
+	return { site, about: await readPage(ABOUT, 'About'), links: await readPage(LINKS, 'Links') };
 }
 
 async function saveSite(input) {
@@ -228,11 +246,16 @@ async function saveSite(input) {
 		description: String(s.description ?? '').trim(),
 		author: String(s.author ?? '').trim(),
 		intro: String(s.intro ?? '').trim(),
+		// "What's new": one line per change, "2026-12-06 what changed"
+		news: String(s.news ?? '')
+			.split('\n')
+			.map((line) => line.trim())
+			.filter(Boolean)
+			.join('\n'),
 	};
 	await fs.writeFile(SITE, JSON.stringify(site, null, 2) + '\n');
-	const a = input.about ?? {};
-	await fs.mkdir(path.dirname(ABOUT), { recursive: true });
-	await fs.writeFile(ABOUT, writeMarkdown({ title: String(a.title ?? 'About').trim() || 'About' }, String(a.body ?? '')));
+	await writePage(ABOUT, input.about, 'About');
+	if (input.links) await writePage(LINKS, input.links, 'Links');
 	return readSite();
 }
 
@@ -259,6 +282,7 @@ async function gitIdentity() {
 function describeChange(file) {
 	if (file === 'src/content/site.json') return 'Site settings';
 	if (file === 'src/content/pages/about.md') return 'About page';
+	if (file === 'src/content/pages/links.md') return 'Links page';
 	const post = /^src\/content\/blog\/(.+)\.mdx?$/.exec(file);
 	if (post) return `Post: ${post[1]}`;
 	const img = /^src\/assets\/blog\/([^/]+)\/(.+)$/.exec(file);
@@ -398,6 +422,7 @@ async function handle(req, res) {
 	if (req.method === 'GET' && p === '/icon.svg') return sendFile(res, path.join(ROOT, 'public'), 'favicon.svg');
 	if (req.method === 'GET' && p.startsWith('/frith/')) return sendFile(res, FRITH, p.slice(7));
 	if (req.method === 'GET' && p.startsWith('/assets/blog/')) return sendFile(res, ASSETS, p.slice(13));
+	if (req.method === 'GET' && p.startsWith('/photos/')) return sendFile(res, PHOTOS, p.slice(8));
 
 	if (p === '/api/ping') return send(res, 200, { ok: true });
 	if (p === '/api/posts' && req.method === 'GET') return send(res, 200, await listPosts());

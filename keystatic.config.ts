@@ -11,7 +11,7 @@ export default config({
 	storage: { kind: 'local' },
 	ui: {
 		brand: { name: 'frith.eu' },
-		navigation: { Writing: ['blog'], Site: ['about', 'site'] },
+		navigation: { Writing: ['blog'], Site: ['about', 'links', 'site'] },
 	},
 	collections: {
 		blog: collection({
@@ -65,6 +65,12 @@ export default config({
 					description: 'A few lines shown above your posts on the home page.',
 					multiline: true,
 				}),
+				news: fields.text({
+					label: "What's new",
+					description:
+						'The log on the home page. One change per line: the date, a space, then what changed, e.g. "2026-12-06 Added a links page." Links like [this](/links/) work. New and updated posts are added by themselves.',
+					multiline: true,
+				}),
 			},
 		}),
 		about: singleton({
@@ -75,6 +81,20 @@ export default config({
 			schema: {
 				title: fields.text({ label: 'Title', defaultValue: 'About' }),
 				content: fields.markdoc({ label: 'Text', extension: 'md', options: { image: images } }),
+			},
+		}),
+		links: singleton({
+			label: 'Links page',
+			path: 'src/content/pages/links',
+			format: { contentField: 'content' },
+			entryLayout: 'content',
+			schema: {
+				title: fields.text({ label: 'Title', defaultValue: 'Links' }),
+				content: fields.markdoc({
+					label: 'Text',
+					description: 'A list of links, one per line: "- [Name](https://...) — what it is". The "link to me" button is added below by itself.',
+					extension: 'md',
+				}),
 			},
 		}),
 	},

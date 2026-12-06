@@ -1,0 +1,16 @@
+---
+// The connect line from the frith brand: a thin strip at the very top, like a modem's front panel.
+// rx lights while the page loads and the detail shows the real size and load time
+// (public/js/frith-connect.js, a copy of the brand's js/frith-connect.js). tx only lights when a
+// form is sent; the blog has none, so it stays dark. Without the script the line still reads.
+---
+
+<div class="f-connect">
+	<div class="f-page">
+		<span class="f-connect-l"
+			><span class="f-led" data-frith-rx>rx</span><span class="f-led" data-frith-tx>tx</span>
+			<span class="f-connect-msg">connected to frith.eu<span data-frith-detail></span></span></span
+		>
+	</div>
+</div>
+<script is:inline src="/js/frith-connect.js" defer></script>

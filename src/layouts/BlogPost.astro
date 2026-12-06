@@ -2,13 +2,20 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
+import { photoHtml } from '../../tools/photos.mjs';
 import Page from './Page.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & {
+	newer: CollectionEntry<'blog'> | null;
+	older: CollectionEntry<'blog'> | null;
+};
+const { title, description, pubDate, updatedDate, heroImage, draft, newer, older } = Astro.props;
+// The cover image is dithered like every photo (tools/photos.mjs); the original stays for link previews.
+const heroPath = heroImage ? (heroImage as { fsPath?: string }).fsPath : undefined;
+const hero = heroPath ? photoHtml(heroPath, '') : null;
 ---
 
-<Page title={title} description={description} image={heroImage}>
+<Page title={title} description={description} image={heroImage} changed={updatedDate ?? pubDate}>
 	<article>
 		<p class="f-label meta">
 			<FormattedDate date={pubDate} />
@@ -17,11 +24,15 @@ const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.pro
 		</p>
 		<h1>{title}</h1>
 		{description && <p class="f-lead f-muted">{description}</p>}
-		{heroImage && <Image class="hero" width={1200} src={heroImage} alt="" />}
+		{hero && <Fragment set:html={hero} />}
+		{heroImage && !hero && <Image class="hero" width={1200} src={heroImage} alt="" />}
 		<slot />
 	</article>
-	<hr />
-	<p><a href="/blog">← All posts</a></p>
+	<nav class="f-ring" aria-label="More posts">
+		{older ? <a href={`/blog/${older.id}/`}>← {older.data.title}</a> : <span />}
+		<a href="/blog/">all posts</a>
+		{newer ? <a href={`/blog/${newer.id}/`}>{newer.data.title} →</a> : <span />}
+	</nav>
 </Page>
 <style>
 	.meta {
@@ -29,5 +40,14 @@ const { title, description, pubDate, updatedDate, heroImage, draft } = Astro.pro
 	}
 	.hero {
 		margin: 0 0 var(--frith-space-6);
+	}
+	.f-ring {
+		margin-bottom: var(--frith-space-5);
+	}
+	.f-ring > a:nth-child(2) {
+		text-decoration: none;
+	}
+	.f-ring > a:nth-child(2):hover {
+		color: var(--frith-ink);
 	}
 </style>

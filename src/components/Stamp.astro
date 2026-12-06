@@ -1,0 +1,11 @@
+---
+// "last changed 2026-12-06": the early web's habit of dating a page, at the end of every page.
+import { isoDay } from '../lib/changed';
+
+interface Props {
+	date: Date | null | undefined;
+}
+const { date } = Astro.props;
+---
+
+{date && <p class="f-stamp">last changed <time datetime={isoDay(date)}>{isoDay(date)}</time></p>}

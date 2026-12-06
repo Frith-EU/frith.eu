@@ -8,7 +8,6 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-{posts.length === 0 && <p class="f-muted">No posts yet.</p>}
 <ul class="f-posts">
 	{
 		posts.map((post) => (
@@ -27,5 +26,9 @@ const { posts } = Astro.props;
 	.f-tag {
 		margin-left: var(--frith-space-2);
 		vertical-align: 0.3em;
+	}
+	/* posts you've read turn heather, like any visited link */
+	.f-post a:visited {
+		color: var(--frith-visited);
 	}
 </style>

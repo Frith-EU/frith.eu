@@ -1,27 +1,47 @@
 ---
 import type { ImageMetadata } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
+import Connect from '../components/Connect.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Stamp from '../components/Stamp.astro';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata | null;
+	/** The date for "last changed" at the end of the page. */
+	changed?: Date | null;
+	/** Use the full page width instead of the reading column (the home page). */
+	wide?: boolean;
 }
-const { title, description, image } = Astro.props;
+const { title, description, image, changed, wide = false } = Astro.props;
 ---
 
 <!doctype html>
+<!--
+  hello. this is frith.eu, Geraldo's corner of the web, kept by hand.
+  no cookies, no trackers. the source is at https://github.com/Frith-EU/frith.eu
+-->
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} image={image} />
 	</head>
 	<body>
+		<Connect />
 		<Header />
 		<main class="f-page">
-			<div class="f-prose">
-				<slot />
+			{
+				wide ? (
+					<slot />
+				) : (
+					<div class="f-prose">
+						<slot />
+					</div>
+				)
+			}
+			<div class={wide ? undefined : 'f-prose'}>
+				<Stamp date={changed} />
 			</div>
 		</main>
 		<Footer />

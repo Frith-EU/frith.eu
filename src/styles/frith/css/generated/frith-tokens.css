@@ -14,6 +14,11 @@
   --frith-accent: light-dark(#4a7d52, #8cc08f);
   --frith-link: light-dark(#3b6a44, #9fd0a1);
   --frith-on-accent: light-dark(#f5f8f1, #161c18);
+  --frith-visited: light-dark(#7a4f74, #d3a9cd);
+  --frith-bevel-hi: light-dark(#ffffff, #3a4a3f);
+  --frith-bevel-lo: light-dark(#a9b99d, #0a0d0b);
+  --frith-accent-hi: light-dark(#8cb592, #b4dcb6);
+  --frith-accent-lo: light-dark(#2f5636, #4f7d55);
   --frith-ok: light-dark(#3b6a44, #9fd0a1);
   --frith-warn: light-dark(#8a5d06, #e6b45a);
   --frith-error: light-dark(#a8402f, #f0917c);
