@@ -1,6 +1,6 @@
 // Dithered photos for frith.eu.
 //
-// Every photo in a post goes through the frith dither: the patterned dots of a 90s GIF, in the sage
+// Every photo in a post goes through the frith dither: the patterned dots of a 90s GIF, in the frith
 // palette (DESIGN.md "Imagery" in the frith brand). This is a port of `dither()` in the brand's frith.py,
 // so photos are made here at build time and posts stay plain Markdown: put a photo in a post as usual
 // (Keystatic or the frith blog app store it in src/assets/blog/<post>/) and the site shows the dithered

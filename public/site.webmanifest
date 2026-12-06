@@ -1,8 +1,8 @@
 {
   "name": "frith",
   "short_name": "frith",
-  "theme_color": "#d6e5cc",
-  "background_color": "#f5f8f1",
+  "theme_color": "#e3ded0",
+  "background_color": "#f7f5ef",
   "display": "standalone",
   "icons": [
     {

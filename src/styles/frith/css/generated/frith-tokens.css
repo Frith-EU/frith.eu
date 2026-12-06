@@ -4,21 +4,21 @@
 [data-theme="dark"] { color-scheme: dark; }
 
 :root {
-  --frith-paper: light-dark(#f5f8f1, #161c18);
-  --frith-surface: light-dark(#ecf2e6, #1c241f);
-  --frith-tile: light-dark(#d6e5cc, #223026);
-  --frith-raised: light-dark(#e2ebd9, #26312a);
-  --frith-rule: light-dark(#c6d4bb, #35443a);
-  --frith-ink: light-dark(#26302a, #dde8d5);
-  --frith-muted: light-dark(#56634f, #9aab95);
-  --frith-accent: light-dark(#4a7d52, #8cc08f);
-  --frith-link: light-dark(#3b6a44, #9fd0a1);
-  --frith-on-accent: light-dark(#f5f8f1, #161c18);
-  --frith-visited: light-dark(#7a4f74, #d3a9cd);
-  --frith-bevel-hi: light-dark(#ffffff, #3a4a3f);
-  --frith-bevel-lo: light-dark(#a9b99d, #0a0d0b);
-  --frith-accent-hi: light-dark(#8cb592, #b4dcb6);
-  --frith-accent-lo: light-dark(#2f5636, #4f7d55);
+  --frith-paper: light-dark(#f7f5ef, #17171a);
+  --frith-surface: light-dark(#efece3, #1d1e22);
+  --frith-tile: light-dark(#e3ded0, #23263a);
+  --frith-raised: light-dark(#e9e5da, #26272c);
+  --frith-rule: light-dark(#d3cdbd, #383a44);
+  --frith-ink: light-dark(#211f1b, #e9e5dc);
+  --frith-muted: light-dark(#5d5950, #a7a397);
+  --frith-accent: light-dark(#2f56b0, #8eaaf0);
+  --frith-link: light-dark(#2a4c9e, #a3baf5);
+  --frith-on-accent: light-dark(#f7f5ef, #17171a);
+  --frith-visited: light-dark(#6a3d8f, #caa6ea);
+  --frith-bevel-hi: light-dark(#ffffff, #43444d);
+  --frith-bevel-lo: light-dark(#aca799, #0a0a0c);
+  --frith-accent-hi: light-dark(#829ad0, #b6c8f5);
+  --frith-accent-lo: light-dark(#1f3872, #586890);
   --frith-ok: light-dark(#3b6a44, #9fd0a1);
   --frith-warn: light-dark(#8a5d06, #e6b45a);
   --frith-error: light-dark(#a8402f, #f0917c);

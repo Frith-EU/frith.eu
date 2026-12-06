@@ -47,7 +47,7 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover { text-decoration-thickness: 2px; }
-/* the early web's oldest rule: a link you've followed looks followed, in heather. Any class (nav, buttons, tags) overrides it. */
+/* the early web's oldest rule: a link you've followed looks followed, in purple. Any class (nav, buttons, tags) overrides it. */
 a:where(:visited) { color: var(--frith-visited); }
 :focus-visible {
   outline: var(--frith-focus-width) solid var(--frith-accent);

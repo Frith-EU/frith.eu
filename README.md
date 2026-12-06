@@ -40,7 +40,7 @@ Commit and push to `main`. GitHub Actions builds the site and publishes it to <h
 
 ## Change the look
 
-The site uses the frith brand (sage line, Instrument Serif/Sans, IBM Plex Mono, light and dark following the system) as it stands after the 2026-12-06 "early web, carried forward" update: 1px bevels instead of flat borders, visited links in heather, the connect line at the top, dithered photos, *last changed* dates, a *What's new* log, a links page, the 88×31 button and a hello comment at the top of the HTML.
+The site uses the frith brand (the Hypertext palette: oat paper, near-black ink, link blue, purple for visited links; Instrument Serif/Sans, IBM Plex Mono, light and dark following the system) as it stands after the 2026-12-06 "early web, carried forward" update: 1px bevels instead of flat borders, visited links in purple, the connect line at the top, dithered photos, *last changed* dates, a *What's new* log, a links page, the 88×31 button and a hello comment at the top of the HTML.
 
 - Brand colours, fonts and components: `src/styles/frith/`, a copy of `css/` and `fonts/web/` from the frith brand project (`/home/geraldo/.t3/projects/frith-brand`). Don't edit it here: change the brand there, run its `build.py`, and copy both folders again.
 - Blog-specific tweaks: `src/styles/global.css`.
