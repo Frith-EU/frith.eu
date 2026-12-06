@@ -2,17 +2,20 @@
 import { getEntry, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import { gitDate } from '../lib/changed';
+import { withLinkIcons } from '../lib/link-icons';
 
 // Edit the list in the frith blog app or the editor under "Links page" (src/content/pages/links.md).
 // The "link to me" part below is the same on every visit, so it lives here.
 const links = await getEntry('pages', 'links');
 const { Content } = links ? await render(links) : { Content: null };
+// the rendered list with each site's favicon in front of its link (tools/link-icons.mjs)
+const html = links?.rendered?.html ? withLinkIcons(links.rendered.html) : null;
 const code = `<a href="https://frith.eu"><img src="https://frith.eu/frith-88x31-light.gif" width="88" height="31" alt="frith.eu"></a>`;
 ---
 
 <Page title={links?.data.title ?? 'Links'} description="Other places worth a visit, and a button to link to frith.eu." changed={gitDate('src/content/pages/links.md', 'src/pages/links.astro')}>
 	<h1>{links?.data.title ?? 'Links'}</h1>
-	<div class="links">{Content && <Content />}</div>
+	{html ? <div class="links" set:html={html} /> : <div class="links">{Content && <Content />}</div>}
 
 	<h2 id="link-to-me">Link to me</h2>
 	<p>If you'd like to link here, this is frith's 88×31 button, in light and dark. Save one to your own site, or copy the code.</p>

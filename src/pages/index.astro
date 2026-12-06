@@ -6,6 +6,7 @@ import Page from '../layouts/Page.astro';
 import { gitDate, isoDay, latest } from '../lib/changed';
 import { getNews } from '../lib/news';
 import { getPosts } from '../lib/posts';
+import { linkIcon } from '../lib/link-icons';
 
 const posts = await getPosts();
 const news = getNews(posts, 6);
@@ -83,7 +84,7 @@ const changed = latest(gitDate('src/content/site.json', 'src/content/pages/links
 						<ul class="f-links neighbours">
 							{neighbours.map((n) => (
 								<li>
-									<a href={n.href}>{n.name}</a>
+									<a href={n.href}><Fragment set:html={linkIcon(n.href, n.name)} />{n.name}</a>
 								</li>
 							))}
 						</ul>

@@ -4,6 +4,8 @@ dist/
 .astro/
 # dithered photos, made from src/assets/blog by tools/photos.mjs
 public/photos/
+# favicons of the sites on the links page, fetched by tools/link-icons.mjs
+public/link-icons/
 
 # dependencies
 node_modules/

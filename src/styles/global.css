@@ -163,3 +163,33 @@ body {
 	clip: rect(1px, 1px, 1px, 1px);
 	white-space: nowrap;
 }
+
+/* Favicons in front of links on the links page and in the Neighbours box (src/lib/link-icons.ts).
+   The icon takes the place of the list's square bullet. */
+.link-icon,
+.f-prose img.link-icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin: 0 0.5em 0 0;
+	border: 0;
+	vertical-align: -2px;
+}
+li:has(> a:first-child > .link-icon),
+li:has(> p:first-child > a:first-child > .link-icon) {
+	list-style: none;
+	margin-left: -1.25em;
+}
+img.link-icon {
+	image-rendering: pixelated;
+}
+.link-letter {
+	box-sizing: border-box;
+	border: 1px solid;
+	border-color: var(--frith-bevel-lo) var(--frith-bevel-hi) var(--frith-bevel-hi) var(--frith-bevel-lo);
+	background: var(--frith-raised);
+	color: var(--frith-muted);
+	font: 600 10px/14px var(--frith-font-mono);
+	text-align: center;
+	text-decoration: none;
+}

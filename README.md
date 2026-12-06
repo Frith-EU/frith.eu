@@ -37,7 +37,7 @@ frith.eu is laid out like a personal homepage: the whole site sits in one framed
 ### What's new and links
 
 - **What's new** on the home page lists new and updated posts by itself. Add other changes in **Site → What's new**, one per line: `2026-12-06 Added a links page.` Links like `[links page](/links/)` work.
-- **Links page** (`/links/`): a Markdown list, one link per line: `- [Name](https://...) — what it is`. The "link to me" part with your 88×31 button is added below it by itself.
+- **Links page** (`/links/`): a Markdown list, one link per line: `- [Name](https://...) — what it is`. The "link to me" part with your 88×31 button is added below it by itself. Each site's favicon is fetched when the site is built and shown in front of its link (here and in **neighbours**); a site without one gets its first letter in a small tile. The icons are saved on frith.eu, so visitors never load anything from the other sites.
 - Every page ends with *last changed* and a date: a post's updated (or published) date, otherwise the date of the last commit that changed it.
 
 ## Publish
