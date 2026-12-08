@@ -337,8 +337,14 @@ async function publish(message) {
 
 		if (state.changes.length) {
 			await run('git', ['add', '-A', '--', ...CONTENT_PATHS]);
+			// Commit exactly the staged content files. Naming CONTENT_PATHS here would fail with
+			// "pathspec did not match" while a folder (like an empty src/assets/blog) isn't in git yet.
+			const staged = await run('git', ['diff', '--cached', '--name-only', '-z', '--', ...CONTENT_PATHS]);
+			const files = staged.out.split('\0').filter(Boolean);
 			const subject = String(message || '').trim() || 'Update blog content';
-			const commit = await run('git', [...(await gitIdentity()), 'commit', '-m', subject, '--', ...CONTENT_PATHS]);
+			const commit = files.length
+				? await run('git', [...(await gitIdentity()), 'commit', '-m', subject, '--', ...files])
+				: { ok: false, out: staged.out || 'Nothing was staged to save.' };
 			steps.push({ step: 'Save a version', ok: commit.ok, out: commit.ok ? '' : commit.out });
 			if (!commit.ok) return { ok: false, steps, message: "Couldn't save a version. The details are below." };
 		}
